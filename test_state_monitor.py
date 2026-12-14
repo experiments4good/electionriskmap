@@ -120,7 +120,8 @@ class MonitorTest(unittest.TestCase):
         self.assertEqual(data["last_run_summary"]["unchecked_ids"], [bill["id"]])
 
     def assert_verified(self, bill):
-        self.assertEqual(bill["last_checked"], sm.TODAY)
+        self.assertEqual(bill["page_checked"], sm.TODAY)
+        self.assertEqual(bill.get("last_checked"), BILL["last_checked"])
         self.assertEqual(bill["check_status"], "verified")
         self.assertEqual(bill["check_note"], "2026-04-01 04/01/2026 Signed by Governor")
 
@@ -138,7 +139,7 @@ class MonitorTest(unittest.TestCase):
         data = self.run_main()
         self.assert_verified(data["bills"][0])
         for key, value in BILL.items():
-            if key != "last_checked":
+            if key != "page_checked":
                 self.assertEqual(data["bills"][0][key], value)
 
     def test_check_note_is_cut_to_200(self):

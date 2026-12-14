@@ -249,7 +249,8 @@ def verification_failure(result, page_text):
 
 def mark_verified(bill, result):
     parts = [result.get("latest_action_date"), normalize_ws(result["evidence"])]
-    bill["last_checked"] = TODAY
+    # page_checked: the monitor read the official legislature page and found the latest action quoted there. It does not mean the status line is current. last_checked is set only when a person checks the status line.
+    bill["page_checked"] = TODAY
     bill["check_status"] = "verified"
     bill["check_note"] = " ".join(str(p) for p in parts if p)[:CHECK_NOTE_LIMIT]
 
